@@ -363,3 +363,25 @@ strong, b { font-weight: 700; color: var(--ink); }
   .marquee-list[aria-hidden="true"], .marquee-pause { display: none; }
   .marquee-list li:last-child::after { display: none; }
 }
+
+/* ---------- Six systems (added 2026-12-04) ---------- */
+.sys-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+@media (max-width: 1024px) { .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .sys-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }
+.sys-card, .sys-addon { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); min-width: 0; }
+.sys-card { display: flex; flex-direction: column; gap: var(--space-3); }
+.sys-card > *, .sys-addon > * { margin: 0; }
+.sys-card .heading, .sys-addon .heading { font-size: 24px; line-height: 30px; }
+.sys-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.sys-top .label, .sys-addon .label { color: var(--action-ink); }
+.sys-ex { background: var(--surface-sunk); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-2); justify-items: start; }
+.sys-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); width: 100%; }
+.sys-rows li { padding-block: 2px; border-bottom: 1px solid var(--line); }
+.sys-rows li:last-child { border-bottom: 0; }
+.sys-rows .data { color: var(--ink-muted); margin-right: var(--space-2); font-size: 13px; }
+.sys-flow { margin: 0; line-height: 24px; }
+.sys-flow span { white-space: nowrap; font-weight: 600; }
+.sys-chat { display: grid; gap: var(--space-2); width: 100%; }
+.sys-chat .am-bubble { margin: 0; font-size: 14px; line-height: 20px; }
+.sys-run { margin-top: auto !important; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.sys-addon { margin-top: var(--space-6); display: grid; gap: var(--space-2); }
