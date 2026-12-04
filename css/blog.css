@@ -1,0 +1,49 @@
+/* HomeBase blog + subscribe pop-up. Uses the tokens in site.css. */
+.post-wrap { max-width: 720px; }
+.blog-intro { margin-top: var(--space-5); margin-bottom: var(--space-10); }
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.post-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-3); transition: border-color 150ms ease; }
+.post-card:hover { border-color: var(--line-strong); }
+.post-card-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 30px; letter-spacing: -0.015em; text-wrap: balance; }
+.post-card-title a { color: var(--ink); text-decoration: none; }
+.post-card-title a:hover { color: var(--action-ink); }
+.post-card-more { color: var(--link); font-weight: 600; text-decoration: none; }
+.post-back { margin-bottom: var(--space-6); }
+.post-back a { color: var(--link); text-decoration: none; }
+.post-byline { margin-top: var(--space-4); margin-bottom: var(--space-10); }
+.prose { font-size: 18px; line-height: 30px; color: var(--ink); }
+.prose > * + * { margin-top: var(--space-5); }
+.prose h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.015em; margin-top: var(--space-12); }
+.prose h3 { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 28px; margin-top: var(--space-8); }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: var(--space-2); }
+.prose a { color: var(--link); }
+.prose strong { font-weight: 700; }
+.prose blockquote { border-left: 3px solid var(--highlight); padding-left: var(--space-5); color: var(--ink-muted); }
+.post-cta { margin-top: var(--space-16); background: var(--field); color: var(--on-field); border-radius: var(--radius-lg); padding: var(--space-8); display: grid; gap: var(--space-4); justify-items: start; }
+.post-cta .label { color: var(--highlight); }
+.post-cta .am-btn-primary { background: var(--on-field); border-color: var(--on-field); color: var(--field); }
+.post-cta .am-btn-primary:hover { background: #fff; border-color: #fff; }
+
+/* Subscribe pop-up */
+.hb-sub[hidden] { display: none; }
+.hb-sub { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--space-4); background: rgba(15,59,50,0.55); }
+.hb-sub-card { position: relative; width: 100%; max-width: 460px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-6) var(--space-6); box-shadow: 0 20px 60px rgba(21,32,27,0.25); }
+.hb-sub-close { position: absolute; top: var(--space-3); right: var(--space-3); width: 44px; height: 44px; border: 0; background: transparent; border-radius: var(--radius-pill); font-size: 26px; line-height: 1; color: var(--ink-muted); cursor: pointer; }
+.hb-sub-close:hover { background: var(--surface-sunk); }
+.hb-sub-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 32px; letter-spacing: -0.02em; margin: var(--space-2) 0 var(--space-3); padding-right: var(--space-8); }
+.hb-sub form { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.hb-sub label.f { display: grid; gap: var(--space-1); font-size: 14px; font-weight: 600; }
+.hb-sub input[type=text], .hb-sub input[type=email] { font: inherit; font-size: 16px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.hb-sub .consent { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3); align-items: start; font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+.hb-sub .consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--action); }
+.hb-sub .consent a { color: var(--link); }
+.hb-sub-msg { font-size: 14px; min-height: 20px; color: var(--action-ink); }
+.hb-sub-msg.err { color: #a3361f; }
+.hb-sub-open { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 150; box-shadow: var(--shadow-card); }
+
+@media (max-width: 640px) {
+  .prose { font-size: 17px; line-height: 28px; }
+  .post-card { padding: var(--space-5); }
+  .post-cta { padding: var(--space-6); }
+}
