@@ -403,3 +403,15 @@ strong, b { font-weight: 700; color: var(--ink); }
 .hb-chat-input { margin: 0 var(--space-4) var(--space-3); display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); font-size: 14px; color: var(--ink-muted); }
 .hb-chat-send { width: 28px; height: 28px; border-radius: 8px; background: var(--action); color: var(--on-action); display: grid; place-items: center; flex: none; }
 .hb-chat-foot { padding: var(--space-2) var(--space-4); font-size: 13px; line-height: 18px; color: var(--ink-muted); border-top: 1px solid var(--line); background: var(--surface); }
+
+/* Doing it yourself section (5 Dec 2026) */
+.diy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.diy-card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); min-width: 0; }
+.diy-self { background: var(--surface-sunk); }
+.diy-hb { background: var(--surface); border-left: 2px solid var(--action); }
+.diy-card .label { display: block; margin-bottom: var(--space-3); }
+.diy-hb .label { color: var(--action-ink); }
+.diy-hb .body-l + .body-l { margin-top: var(--space-3); }
+.diy-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
+.diy-life { margin-top: var(--space-8); background: var(--action-soft); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); }
+@media (max-width: 760px) { .diy-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }
