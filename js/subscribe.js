@@ -1,9 +1,9 @@
 /* HomeBase subscribe pop-up (ebook incentive).
-   Stays inert until SUBSCRIBE_ENDPOINT is set. Set it to the GHL form/webhook URL
-   once the ebook and the list destination are chosen. */
+   Stays inert if SUBSCRIBE_ENDPOINT is empty. Sign-ups go to the funnel's /api/subscribe,
+   tagged brain-lite + newsletter, which triggers the Brain Lite email in GHL. */
 (function () {
-  var SUBSCRIBE_ENDPOINT = '';           // e.g. a GHL inbound webhook URL
-  var EBOOK_TITLE = 'your free guide';   // replace with the ebook title
+  var SUBSCRIBE_ENDPOINT = 'https://homebase-funnel.vercel.app/api/subscribe'; // funnel function, writes to GHL
+  var EBOOK_TITLE = 'Brain Lite, free';  // the Brain Lite guide + prompt pack
   var DELAY_MS = 20000;                  // show after 20s or 50% scroll
   var KEY = 'hb_sub_seen';
   if (!SUBSCRIBE_ENDPOINT) return;
@@ -17,14 +17,14 @@
   el.innerHTML =
     '<div class="hb-sub-card">' +
       '<button class="hb-sub-close" type="button" aria-label="Close">&times;</button>' +
-      '<span class="eyebrow">Free for coaches</span>' +
+      '<span class="eyebrow">Free for coaches and e-commerce brands</span>' +
       '<h2 class="hb-sub-title" id="hb-sub-t">Get ' + EBOOK_TITLE + '</h2>' +
-      '<p class="body muted">Plus a short note from me when a new post goes up. No spam, unsubscribe any time.</p>' +
+      '<p class="body muted">A guide and prompt pack to teach Claude your business in under an hour, so what it writes sounds like you. Plus the HomeBase newsletter. Unsubscribe any time.</p>' +
       '<form novalidate>' +
         '<label class="f">First name<input type="text" name="first_name" autocomplete="given-name" required></label>' +
         '<label class="f">Email<input type="email" name="email" autocomplete="email" required></label>' +
-        '<label class="consent"><input type="checkbox" name="consent" required><span>I agree that HomeBase may email me the guide and occasional updates, and process my details as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>' +
-        '<button class="am-btn am-btn-primary" type="submit">Send me the guide</button>' +
+        '<label class="consent"><input type="checkbox" name="consent" required><span>Send me Brain Lite and the HomeBase newsletter. I agree that TLG HomeBase may email me, and process my details as set out in the <a href="https://homebase-funnel.vercel.app/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>' +
+        '<button class="am-btn am-btn-primary" type="submit">Send me Brain Lite</button>' +
         '<p class="hb-sub-msg" aria-live="polite"></p>' +
       '</form>' +
     '</div>';
@@ -47,8 +47,8 @@
     if (!d.get('consent')) { msg.textContent = 'Please tick the consent box so I can email you.'; return; }
     msg.className = 'hb-sub-msg'; msg.textContent = 'Sending...';
     fetch(SUBSCRIBE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ first_name: name, email: email, consent: true, consent_text: 'Website pop-up, PDPA consent ticked', source: location.pathname, tags: ['website-subscriber', 'ebook'] }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); mark('subscribed'); form.innerHTML = '<p class="body-l">Thank you, ' + name.replace(/[<>&"]/g, '') + '. Check your inbox for the guide.</p>'; })
+      body: JSON.stringify({ first_name: name, email: email, consent: true, consent_text: 'Website pop-up: ' + el.querySelector('.consent span').textContent.trim(), source: 'brain-lite', landing_url: location.href.slice(0, 500) }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); mark('subscribed'); location.href = 'https://homebase-funnel.vercel.app/brain-lite-thanks.html'; })
       .catch(function () { msg.className = 'hb-sub-msg err'; msg.textContent = 'Something went wrong. Please try again in a minute.'; });
   });
 
