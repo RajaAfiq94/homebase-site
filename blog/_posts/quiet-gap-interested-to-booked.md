@@ -2,6 +2,9 @@
 title: The quiet gap between "I'm interested" and "I've booked"
 description: Demand for coaching is there. Most of it never reaches a discovery call. Here's where the gap opens, and a small exercise to measure yours.
 date: 2026-11-23
+topic: Follow-up
+button: Measure your own gap
+photo: 316
 sources: Oldroyd, McElheran & Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011. 2026 ICF Global Consumer Awareness Study, conducted by PwC.
 ---
 Many of the coaches I know don't have a coaching problem. Their clients get results, refer friends and come back. What they describe is a gap: between someone being curious about coaching and that same person sitting across from them on a discovery call.

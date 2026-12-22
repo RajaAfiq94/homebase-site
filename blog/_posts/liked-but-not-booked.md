@@ -2,6 +2,9 @@
 title: Liked, but not booked: the gap most coaches never see
 description: People read your posts, nod along and never get in touch. Here are the three places they usually stop, and a small fix for each one.
 date: 2026-12-22
+topic: Enquiries
+button: See where they stop
+photo: 341
 order: 2
 sources: ICF, [New Consumer Insights for Your Practice and the Profession](https://coachingfederation.org/blog/new-consumer-insights-for-your-practice-and-the-profession/), on the 2026 ICF Global Consumer Awareness Study.
 ---
