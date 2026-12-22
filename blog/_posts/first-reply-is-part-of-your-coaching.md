@@ -2,6 +2,9 @@
 title: The first reply is part of your coaching
 description: Long before the first session, your reply to an enquiry shows people what working with you feels like. Here's where enquiries hide, and how to write a first reply that sounds like you.
 date: 2026-12-22
+topic: Follow-up
+button: Write a better first reply
+photo: 7
 order: 4
 sources: Salesforce, [State of the Connected Customer, 6th edition](https://www.salesforce.com/news/stories/customer-engagement-research-2023/) (2023). Sprout Social, [2025 Sprout Social Index](https://sproutsocial.com/insights/social-media-customer-service-statistics/).
 ---

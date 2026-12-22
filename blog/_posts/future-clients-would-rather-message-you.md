@@ -2,6 +2,8 @@
 title: Most of your future clients would rather message you. Are you ready?
 description: Seven in 10 people in Malaysia would rather message a business than call or email it. Here's what they hope for when they do, and three checks for your own front door.
 date: 2026-12-22
+topic: Enquiries
+button: Check your front door
 order: 3
 sources: Kantar research commissioned by Meta (2024), reported by Bernama and [The Malaysian Reserve](https://themalaysianreserve.com/2024/08/27/whatsapp-connects-businesses-consumers-as-most-malaysians-prefer-messaging-meta/). Nielsen, [Beyond martech](https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/), on its 2021 Trust in Advertising Study.
 ---

@@ -2,6 +2,9 @@
 title: Your clients' questions are next year's content plan
 description: You don't need more ideas for January. You've been answering the best ones on calls all year. Here's how to turn five questions into your first months of posts.
 date: 2026-12-22
+topic: Content
+button: Find your five questions
+photo: 4
 order: 1
 sources: LinkedIn B2B Institute, [The 95:5 rule](https://business.linkedin.com/marketing-solutions/b2b-institute/b2b-research/trends/95-5-rule), on research by Professor John Dawes, Ehrenberg-Bass Institute (2021).
 ---
