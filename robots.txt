@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://homebase-site.vercel.app/sitemap.xml
