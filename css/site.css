@@ -415,3 +415,52 @@ strong, b { font-weight: 700; color: var(--ink); }
 .diy-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
 .diy-life { margin-top: var(--space-8); background: var(--action-soft); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); }
 @media (max-width: 760px) { .diy-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } }
+
+/* ===== Team positioning, 22 Dec 2026 ===== */
+/* Three usual ways vs HomeBase */
+.ways { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+.ways-row { display: grid; grid-template-columns: 1.1fr repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ways-row:first-child { border-top: 0; }
+.ways-row > span { padding: var(--space-4); font-size: 15px; line-height: 22px; }
+.ways-row > [role="rowheader"] { font-weight: 700; }
+.ways-head > span { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); background: var(--surface-sunk); }
+.ways .ways-us { background: var(--action-soft); color: var(--action-ink); font-weight: 700; }
+.ways-head .ways-us { background: var(--action); color: var(--on-action); }
+@media (max-width: 760px) {
+  .ways-head { display: none; }
+  .ways-row { grid-template-columns: 1fr 1fr; }
+  .ways-row > [role="rowheader"] { grid-column: 1 / -1; background: var(--surface-sunk); padding-bottom: var(--space-2); }
+  .ways-row > span { padding: var(--space-3); font-size: 14px; line-height: 20px; }
+  .ways-row > [role="cell"]::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; font-weight: 500; }
+  .ways-row > .ways-us::before { color: var(--action-ink); }
+}
+/* Team departments with role names */
+.dept-roles { color: var(--action-ink); margin: var(--space-1) 0 var(--space-2); }
+.dept-wide { grid-column: 1 / -1; }
+/* Example briefs as animated chats (js/brief-chat.js). No JS shows the finished chat. */
+.brief-card { display: grid; grid-template-rows: 1fr auto; gap: var(--space-3); }
+.brief-card .brief-chat { max-width: none; display: grid; grid-template-rows: auto 1fr auto; }
+.brief-chat .hb-chat-body { align-content: start; }
+.brief-chat .hb-chat-text p { margin: 0; font-size: 14px; line-height: 21px; }
+.brief-chat .hb-chat-text { position: relative; }
+.brief-who { margin: 0; color: var(--ink-muted); }
+.brief-who .label { color: var(--action-ink); margin-right: var(--space-2); }
+.brief-note { margin-top: var(--space-6); }
+.chat-input-text { overflow-wrap: anywhere; }
+.chat-dots { display: none; }
+.hb-chat-bar .chat-replay { margin-left: auto; margin-right: var(--space-2); background: none; border: 0; padding: 4px 6px; font: inherit; font-size: 12px; line-height: 16px; color: var(--action-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chat-replay:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.chat-pre .chat-ask, .chat-typing .chat-ask,
+.chat-pre .chat-reply, .chat-typing .chat-reply, .chat-sent .chat-reply { visibility: hidden; opacity: 0; }
+.chat-typing .chat-input-text { color: var(--ink); }
+.chat-typing .chat-input-text::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--ink); animation: chat-caret 1s steps(1) infinite; }
+.chat-sent .chat-ask { animation: chat-in .3s ease-out; }
+.chat-thinking .chat-body { visibility: hidden; }
+.chat-thinking .chat-dots { display: inline-flex; gap: 4px; position: absolute; top: 2px; left: 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-sunk); }
+.chat-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: chat-dot 1s infinite ease-in-out; }
+.chat-dots i:nth-child(2) { animation-delay: .15s; }
+.chat-dots i:nth-child(3) { animation-delay: .3s; }
+.chat-done .chat-reply { animation: chat-in .35s ease-out; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes chat-dot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes chat-caret { 50% { opacity: 0; } }
