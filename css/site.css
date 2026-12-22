@@ -464,3 +464,10 @@ strong, b { font-weight: 700; color: var(--ink); }
 @keyframes chat-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes chat-dot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
 @keyframes chat-caret { 50% { opacity: 0; } }
+
+/* Team section full width, 22 Dec 2026: boxes use the whole row, org chart below */
+.team-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
+.team-copy .dept-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.org-figure { position: static; }
+@media (max-width: 900px) { .team-copy .dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .team-copy .dept-grid { grid-template-columns: minmax(0, 1fr); } }
