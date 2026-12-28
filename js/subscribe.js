@@ -47,7 +47,7 @@
     if (!d.get('consent')) { msg.textContent = 'Please tick the consent box so I can email you.'; return; }
     msg.className = 'hb-sub-msg'; msg.textContent = 'Sending...';
     fetch(SUBSCRIBE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ first_name: name, email: email, consent: true, consent_text: 'Website pop-up: ' + el.querySelector('.consent span').textContent.trim(), source: 'brain-lite', landing_url: location.href.slice(0, 500) }) })
+      body: JSON.stringify(Object.assign({ landing_url: location.href.slice(0, 500) }, window.hbSource ? window.hbSource() : {}, { first_name: name, email: email, consent: true, consent_text: 'Website pop-up: ' + el.querySelector('.consent span').textContent.trim(), source: 'brain-lite' })) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); mark('subscribed'); location.href = 'https://homebase-funnel.vercel.app/brain-lite-thanks.html'; })
       .catch(function () { msg.className = 'hb-sub-msg err'; msg.textContent = 'Something went wrong. Please try again in a minute.'; });
   });

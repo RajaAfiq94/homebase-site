@@ -141,8 +141,9 @@ ${nav.map(([h, t]) => `            <li><a href="${h}">${t}</a></li>`).join('\n')
     </div>
   </footer>
 
+  <script src="/js/source.js?v=20261228a" defer></script>
   <script src="/js/site.js" defer></script>
-  <script src="/js/subscribe.js?v=20261208a" defer></script>
+  <script src="/js/subscribe.js?v=20261228a" defer></script>
 </body>
 </html>
 `;
