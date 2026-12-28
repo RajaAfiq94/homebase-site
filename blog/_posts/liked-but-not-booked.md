@@ -2,6 +2,7 @@
 title: Liked, but not booked: the gap most coaches never see
 description: People read your posts, nod along and never get in touch. Here are the three places they usually stop, and a small fix for each one.
 date: 2026-12-22
+focus: 78% 50%
 topic: Enquiries
 button: See where they stop
 photo: 341

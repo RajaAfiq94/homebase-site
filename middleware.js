@@ -25,18 +25,17 @@ const BYPASS = 'x-hb-src';
 const COOKIE = 'hb_region';
 
 const BANNER =
-  '<div class="region-banner" role="note" style="background:#0f3b32;color:#fff;text-align:center;padding:10px 16px;font:500 14px/1.4 \'Plus Jakarta Sans\',system-ui,sans-serif">' +
-  'Visiting from Malaysia? You&#39;re seeing our offer for Malaysian coaches, in MYR.</div>';
+  '<p class="region">Visiting from Malaysia? You&#39;re seeing our offer for Malaysian coaches, in MYR.</p>';
 
 /* Key -> MYR replacement. Every key must exist in the USD pages. */
 const MY = {
-  "footer-base": "<p class=\"small muted\">Based in Kuala Lumpur, working with coaches across Malaysia.</p>",
+  "footer-base": "<p>Based in Kuala Lumpur, working with coaches across Malaysia.</p>",
   "blog-meta": "<meta name=\"description\" content=\"Notes on owned marketing for coaches in Malaysia, from the founder of HomeBase.\">",
-  "plan-full": "<p><span class=\"am-price am-price-founding\">MYR 10,000</span><span class=\"am-price-tag\">founding</span></p>\n              <p class=\"data plan-meta\">Standard MYR 20,000 \u00b7 paid 50/50</p>",
-  "plan-brain": "<p><span class=\"am-price\">MYR 2,500</span><span class=\"am-price-tag\">founding</span></p>\n              <p class=\"data plan-meta\">Standard MYR 5,000</p>",
-  "plan-agent": "<p><span class=\"am-price\">MYR 2,500</span><span class=\"am-price-tag\">founding</span></p>\n              <p class=\"data plan-meta\">Standard MYR 5,000</p>",
-  "plan-os": "<p><span class=\"am-price\">MYR 5,000</span><span class=\"am-price-tag\">founding</span></p>\n              <p class=\"data plan-meta\">Standard MYR 10,000</p>",
-  "plans-note": "<p class=\"small muted plans-note\">Any founding-price build uses one of the 5 places. Running costs such as Claude Pro and your GHL plan are paid by you directly. At today's list prices, they start from about RM650 a month, plus WhatsApp messaging charges based on how many conversations you have. Ad spend is separate, paid to Meta, on the budget you set. One build fee. Any monthly support is optional, from MYR 2,500/month, with a lower locked rate for founding clients.</p>",
+  "plan-full": "<p class=\"price\">MYR 10,000</p><p class=\"std\">Standard MYR 20,000, paid 50/50</p>",
+  "plan-brain": "<p class=\"price\">MYR 2,500</p><p class=\"std\">Founding price<br>Standard MYR 5,000</p>",
+  "plan-agent": "<p class=\"price\">MYR 2,500</p><p class=\"std\">Founding price<br>Standard MYR 5,000</p>",
+  "plan-os": "<p class=\"price\">MYR 5,000</p><p class=\"std\">Founding price<br>Standard MYR 10,000</p>",
+  "plans-note": "<p class=\"fine\">Any founding-price build uses one of the 5 places. Running costs such as Claude Pro and your GHL plan are paid by you directly. At today's list prices, they start from about RM650 a month, plus WhatsApp messaging charges based on how many conversations you have. Ad spend is separate, paid to Meta, on the budget you set. One build fee. Any monthly support is optional, from MYR 2,500/month, with a lower locked rate for founding clients.</p>",
   "faq-costs": "<p>Running costs such as Claude Pro and your GHL plan go to those providers directly. At today's list prices, they start from about RM650 a month, plus WhatsApp messaging charges based on how many conversations you have. Ad spend is separate, paid to Meta, on the budget you set. Ongoing support from us is optional.</p>",
   "faq-smaller": "<p>Yes. You can start with your Business Brain on its own: MYR 5,000, or MYR 2,500 at the founding price. You can add the other builds later.</p>",
   "banner": BANNER,

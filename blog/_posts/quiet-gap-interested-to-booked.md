@@ -2,6 +2,7 @@
 title: The quiet gap between "I'm interested" and "I've booked"
 description: Demand for coaching is there. Most of it never reaches a discovery call. Here's where the gap opens, and a small exercise to measure yours.
 date: 2026-11-23
+focus: 52% 50%
 topic: Follow-up
 button: Measure your own gap
 photo: 316

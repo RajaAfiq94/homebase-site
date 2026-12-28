@@ -2,6 +2,7 @@
 title: Most of your future clients would rather message you. Are you ready?
 description: Seven in 10 people in Malaysia would rather message a business than call or email it. Here's what they hope for when they do, and three checks for your own front door.
 date: 2026-12-22
+focus: 74% 50%
 topic: Enquiries
 button: Check your front door
 order: 3
