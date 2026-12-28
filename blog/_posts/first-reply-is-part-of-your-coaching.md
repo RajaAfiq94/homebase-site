@@ -2,6 +2,7 @@
 title: The first reply is part of your coaching
 description: Long before the first session, your reply to an enquiry shows people what working with you feels like. Here's where enquiries hide, and how to write a first reply that sounds like you.
 date: 2026-12-22
+focus: 34% 50%
 topic: Follow-up
 button: Write a better first reply
 photo: 7

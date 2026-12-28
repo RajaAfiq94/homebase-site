@@ -2,6 +2,7 @@
 title: Your clients' questions are next year's content plan
 description: You don't need more ideas for January. You've been answering the best ones on calls all year. Here's how to turn five questions into your first months of posts.
 date: 2026-12-22
+focus: 62% 50%
 topic: Content
 button: Find your five questions
 photo: 4

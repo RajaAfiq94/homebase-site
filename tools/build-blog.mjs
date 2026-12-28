@@ -17,9 +17,13 @@
  *                        saves assets/blog/covers/<slug>.jpg once; delete that file to redo it.
  *                        Pick a calm photo that fits the topic, with no logos. Left out, the
  *                        build picks one that no other post uses.)
+ *   focus: 62% 50%      (optional: which part of the cover shows in the arch. Default 50% 50%)
  *   draft: true          (optional: leaves the post out of the build)
  *   sources: ...         (optional)
  *   ---
+ *   Figure (optional): blog/_posts/<slug>.figure.html. First line "after: <some words>" picks the
+ *   paragraph it follows; the rest is the HTML. It must only repeat facts from the post.
+ *
  *   Body: paragraphs, ## headings, - and 1. lists, > quotes, **bold**, [links](https://...)
  */
 import fs from 'node:fs';
@@ -31,8 +35,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://homebase-site.vercel.app';
 const APPLY = 'https://homebase-funnel.vercel.app/apply.html';
-const CSS_V = '20261222b';
-const BLOG_CSS_V = '20261222c';
+const V = '20261228c';  // raise this when css or js changes, so browsers fetch the new file
 const at = (...p) => path.join(ROOT, ...p);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = s => esc(s)
@@ -47,7 +50,7 @@ function markdown(src) {
     if (lines.every(l => /^- /.test(l))) return `<ul>\n${lines.map(l => `  <li>${inline(l.slice(2))}</li>`).join('\n')}\n</ul>`;
     if (lines.every(l => /^\d+\. /.test(l))) return `<ol>\n${lines.map(l => `  <li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n')}\n</ol>`;
     return `<p>${inline(lines.join(' '))}</p>`;
-  }).join('\n').replace(/^/gm, '          ');
+  }).join('\n');
 }
 
 function load(file) {
@@ -60,93 +63,81 @@ function load(file) {
   const slug = file.replace(/\.md$/, '');
   const d = new Date(meta.date + 'T00:00:00Z');
   const when = `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}`;
-  return { ...meta, slug, body: m[2], when, mins: Math.max(2, Math.round(m[2].split(/\s+/).length / 200)) };
+  const figFile = at('blog/_posts', slug + '.figure.html');
+  const fig = fs.existsSync(figFile) ? fs.readFileSync(figFile, 'utf8').match(/^after: (.*)\n([\s\S]*)$/) : null;
+  return { ...meta, slug, fig: fig && { after: fig[1], html: fig[2].trim() }, body: m[2], when, mins: Math.max(2, Math.round(m[2].split(/\s+/).length / 200)) };
 }
 
 const nav = [['/#how', 'How it works'], ['/#team', 'Your team'], ['/#about', 'About'], ['/#pricing', 'Plans'], ['/#faq', 'FAQ']];
-const navItems = nav.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('') + '<li><a href="/blog" aria-current="page">Blog</a></li>';
+const navItems = nav.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('') + '<li><a href="/blog" aria-current="true">Blog</a></li>';
 
 const page = ({ title, head, main }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)} | HomeBase</title>
 ${head}
+  <meta name="theme-color" content="#0a2821">
   <link rel="icon" type="image/svg+xml" href="/assets/homebase-app-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
-  <link rel="stylesheet" href="/css/blog.css?v=${BLOG_CSS_V}">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css?v=${V}">
+  <link rel="stylesheet" href="/css/blog.css?v=${V}">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!--r:banner--><!--/r-->
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  </svg>
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a class="nav-logo" href="/" aria-label="HomeBase home">
-        <img class="nav-full" src="/assets/homebase-logo.svg" alt="HomeBase" width="200" height="32">
-        <img class="nav-mark" src="/assets/homebase-mark.svg" alt="HomeBase" width="32" height="32">
-      </a>
-      <nav aria-label="Main"><ul class="nav-links">${navItems}</ul></nav>
-      <div class="nav-right">
-        <a class="am-btn nav-cta" href="${APPLY}">Build My Free Demo</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
-          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="nav-sheet" id="nav-sheet" hidden><ul class="wrap">${navItems}</ul></div>
-  </header>
-
-  <main id="main">
+<header class="nav"><div class="wrap">
+<a href="/" aria-label="HomeBase home"><picture><source media="(max-width:480px)" srcset="/assets/homebase-mark-reversed.svg"><img src="/assets/homebase-logo-reversed.svg" alt="HomeBase" width="561" height="90"></picture></a>
+<ul id="menu">${navItems}</ul>
+<a class="btn s" href="${APPLY}">Build My Free Demo</a>
+<button class="tog" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button>
+</div></header>
+<main id="main">
 ${main}
-  </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="/assets/homebase-logo.svg" alt="HomeBase" width="200" height="32">
-          <p class="body">A marketing team that works for your coaching practice alone. Built once, yours to keep.</p>
-          <!--r:footer-base--><p class="small muted">Based in Kuala Lumpur, working with coaches wherever they are.</p><!--/r-->
-        </div>
-        <nav aria-labelledby="f-pages">
-          <h2 class="label" id="f-pages">Pages</h2>
-          <ul>
-${nav.map(([h, t]) => `            <li><a href="${h}">${t}</a></li>`).join('\n')}
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="${APPLY}">Build My Free Demo</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h2 class="label" id="f-contact">Contact</h2>
-          <ul aria-labelledby="f-contact">
-            <li><a href="https://wa.me/60123347165">WhatsApp +60 12-334 7165</a></li>
-            <li><a href="mailto:afiq@theleverageadvantage.com">Email afiq@theleverageadvantage.com</a></li>
-            <li><a href="https://instagram.com/tlg.homebase" target="_blank" rel="noopener">Instagram @tlg.homebase</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom small muted">
-        <span>© ${new Date().getUTCFullYear()} TLG HomeBase</span>
-        <a href="https://homebase-funnel.vercel.app/privacy.html">Privacy notice</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/js/source.js?v=20261228a" defer></script>
-  <script src="/js/site.js" defer></script>
-  <script src="/js/subscribe.js?v=20261228a" defer></script>
+</main>
+<footer class="foot"><div class="wrap"><div class="g">
+<div><img src="/assets/homebase-logo-reversed.svg" alt="HomeBase" width="561" height="90"><p>A marketing team that works for your coaching practice alone. Built once, yours to keep.</p><!--r:footer-base--><p>Based in Kuala Lumpur, working with coaches wherever they are.</p><!--/r--></div>
+<nav aria-label="Pages"><h2>Pages</h2><ul class="pg2">${nav.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="/blog">Blog</a></li><li><a href="${APPLY}">Apply</a></li></ul></nav>
+<div><h2>Contact</h2><ul><li><a href="https://wa.me/60123347165">WhatsApp +60 12-334 7165</a></li><li><a href="mailto:afiq@theleverageadvantage.com">afiq@theleverageadvantage.com</a></li><li><a href="https://instagram.com/tlg.homebase">Instagram @tlg.homebase</a></li></ul></div>
+</div><div class="e"><span>© ${new Date().getUTCFullYear()} TLG HomeBase</span><a href="https://homebase-funnel.vercel.app/privacy.html">Privacy notice</a></div></div></footer>
+<script src="/js/source.js?v=20261228a" defer></script>
+<script src="/js/site.js?v=${V}" defer></script>
+<script src="/js/subscribe.js?v=${V}" defer></script>
 </body>
 </html>
 `;
+
+const arch = (p, eager) => `<div class="arch">${fs.existsSync(at('assets/blog/covers', p.slug + '.jpg'))
+  ? `<img src="/assets/blog/covers/${p.slug}.jpg" alt="" width="1200" height="800" style="object-position:${esc(p.focus || '50% 50%')}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`
+  : '<img class="is-mark" src="/assets/homebase-mark-reversed.svg" alt="" width="64" height="64">'}</div>`;
+const meta = (p, lead = p.topic) => `<p class="meta">${lead ? esc(lead) + ', ' : ''}${p.when}, ${p.mins}&nbsp;min&nbsp;read</p>`;
+const item = (p, h) => `<li>${arch(p)}<div>${meta(p)}<${h}><a href="/blog/${p.slug}">${esc(p.title)}</a></${h}><p>${esc(p.description)}</p></div></li>`;
+const list = (ps, h) => `<ul class="post-l">\n${ps.map(p => item(p, h)).join('\n')}\n</ul>`;
+const demo = `<section class="inv"><div class="wrap"><div class="t"><h2>I build a short demo on your own coaching business before you decide anything.</h2><a class="btn" href="${APPLY}">Build My Free Demo</a></div><div class="arch"><img src="/assets/afiq.jpg" alt="Afiq, founder of HomeBase" width="800" height="800" loading="lazy"></div></div></section>`;
+const signup = `<section class="sec sub" id="brain-lite"><div class="wrap"><div><h2>Get Brain Lite, free</h2><p class="lead">A guide and prompt pack to teach Claude your business in under an hour, so what it writes sounds like you. Plus the HomeBase newsletter. Unsubscribe any time.</p></div>
+<form novalidate><label for="fn">First name<input id="fn" type="text" name="first_name" autocomplete="given-name"></label><label for="em">Email<input id="em" type="email" name="email" autocomplete="email"></label>
+<label class="ok consent" for="ok"><input id="ok" type="checkbox" name="consent"><span>Send me Brain Lite and the HomeBase newsletter. I agree that TLG HomeBase may email me, and process my details as set out in the <a href="https://homebase-funnel.vercel.app/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+<button class="btn" type="submit">Send me Brain Lite</button><p class="hb-sub-msg" aria-live="polite"></p></form></div></section>`;
+
+// Adds the figure and the contents list to a post's HTML.
+function article(p) {
+  let html = markdown(p.body);
+  if (p.fig) {
+    const i = html.indexOf(p.fig.after), end = i < 0 ? -1 : html.indexOf('</p>', i) + 4;
+    if (end < 4) throw new Error(`${p.slug}: the figure's "after" words are not in the post`);
+    html = html.slice(0, end) + '\n' + p.fig.html + html.slice(end);
+  }
+  const heads = [];
+  html = html.replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="s${heads.push(t)}">${t}</h2>`);
+  if (p.sources) html += `\n<p class="sources">Sources: ${inline(p.sources)}</p>`;
+  return { html, toc: heads.map((t, i) => `<a href="#s${i + 1}">${t}</a>`).join('') };
+}
+
+// The three posts after this one, going back to the newest at the end.
+const next = p => [1, 2, 3].map(k => posts[(posts.indexOf(p) + k) % posts.length]).filter((q, i, all) => q !== p && all.indexOf(q) === i);
 
 const postPage = p => page({
   title: p.title,
@@ -163,86 +154,31 @@ const postPage = p => page({
   <meta property="article:published_time" content="${p.date}">
   <meta name="author" content="Afiq Kamarudin">
   <meta name="twitter:card" content="summary_large_image">`,
-  main: `    <article class="sec post">
-      <div class="wrap post-wrap">
-        <p class="post-back small"><a href="/blog">← All posts</a></p>
-        <span class="eyebrow">Blog · ${p.when} · ${p.mins} min read</span>
-        <h1 class="display-l">${esc(p.title)}</h1>
-        <p class="small muted post-byline">By Afiq, founder of HomeBase</p>
-        <div class="prose">
-${markdown(p.body)}${p.sources ? `\n          <p class="sources small muted">Sources: ${inline(p.sources)}</p>` : ''}
-        </div>
-        <aside class="post-cta">
-          <p class="label">See it on your own business</p>
-          <p class="body-l">I build a short demo on your own coaching business before you decide anything.</p>
-          <a class="am-btn am-btn-primary" href="${APPLY}">Build My Free Demo</a>
-        </aside>
-      </div>
-    </article>`,
+  main: (({ html, toc }) => `<article>
+<header class="top-b art"><div class="wrap"><div class="t"><a class="back" href="/blog">All posts</a>${meta(p)}<h1>${esc(p.title)}</h1><div class="by"><img src="/assets/afiq.jpg" alt="" width="52" height="52"><p>By Afiq<span>Founder of HomeBase</span></p></div></div>${arch(p, true)}</div></header>
+<div class="wrap read on-paper"><nav class="toc" aria-label="In this article">${toc ? '<p>In this article</p>' + toc : ''}</nav><div class="prose">
+${html}
+</div></div>
+</article>
+${demo}
+<section class="sec more on-paper"><div class="wrap"><h2>Keep reading</h2>${list(next(p), 'h3')}</div></section>
+${signup}`)(article(p)),
 });
 
-const cover = (p, eager) => fs.existsSync(at('assets/blog/covers', p.slug + '.jpg'))
-  ? `<img src="/assets/blog/covers/${p.slug}.jpg" alt="" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`
-  : '<img class="is-mark" src="/assets/homebase-mark-reversed.svg" alt="" width="64" height="64">';
-const meta = p => `${p.topic ? `<span class="tag">${esc(p.topic)}</span>` : ''}<span class="label">${p.when} · ${p.mins} min read</span>`;
-const btn = p => `${esc(p.button || 'Read the article')} <span class="arrow">→</span>`;
-
-const card = p => `          <li class="card">
-            <div class="card-pic">${cover(p)}</div>
-            <div class="card-body">
-              <p class="card-meta">${meta(p)}</p>
-              <h2 class="card-title"><a href="/blog/${p.slug}">${esc(p.title)}</a></h2>
-              <p class="card-text body muted">${esc(p.description)}</p>
-              <span class="am-btn am-btn-primary card-btn" aria-hidden="true">${btn(p)}</span>
-            </div>
-          </li>`;
-
-// Newest post is the feature. The next ones fill a 3-column grid, and the demo tile takes
-// whatever is left of the last row, so the grid never ends in a hole. Older posts fold away.
-const GRID = 9;
+// Newest post leads, the next eight sit in a grid of four, older ones fold away.
+const GRID = 8;
 const indexPage = ([first, ...rest]) => {
   const shown = rest.slice(0, GRID), older = rest.slice(GRID);
-  const demo = `          <li class="demo demo-${3 - shown.length % 3} demo-m${2 - shown.length % 2}">
-            <div class="demo-body">
-            <p class="label">See it on your own business</p>
-            <p class="demo-title">I build a short demo on your own coaching business before you decide anything.</p>
-            <a class="am-btn am-btn-on-field" href="${APPLY}">Build My Free Demo</a>
-            </div>
-            <img class="demo-pic" src="/assets/afiq.jpg" alt="Afiq, founder of HomeBase" loading="lazy">
-          </li>`;
   return page({
     title: 'Blog',
     head: `  <!--r:blog-meta--><meta name="description" content="Notes on owned marketing for coaches, from the founder of HomeBase."><!--/r-->
   <link rel="canonical" href="${SITE}/blog">`,
-    main: `    <section class="sec blog">
-      <div class="wrap">
-        <div class="blog-head">
-          <div>
-            <span class="eyebrow">The HomeBase blog</span>
-            <h1 class="display-l">Notes on owned marketing for coaches</h1>
-          </div>
-          <p class="body-l muted">Short, practical pieces on enquiries, follow-up and keeping your marketing yours. Written by Afiq.</p>
-        </div>
-        <article class="feature">
-          <div class="feature-pic">${cover(first, true)}</div>
-          <div class="feature-body">
-            <p class="card-meta"><span class="tag tag-new">Newest</span><span class="label">${first.when} · ${first.mins} min read</span></p>
-            <h2 class="feature-title"><a href="/blog/${first.slug}">${esc(first.title)}</a></h2>
-            <p class="body-l">${esc(first.description)}</p>
-            <span class="am-btn am-btn-on-field card-btn" aria-hidden="true">${btn(first)}</span>
-          </div>
-        </article>
-        <ul class="cards">
-${[...shown.map(card), demo].join('\n')}
-        </ul>${older.length ? `
-        <details class="older">
-          <summary class="am-btn">Show ${older.length} older article${older.length > 1 ? 's' : ''}</summary>
-          <ul class="cards">
-${older.map(card).join('\n')}
-          </ul>
-        </details>` : ''}
-      </div>
-    </section>`,
+    main: `<section class="top-b idx"><div class="wrap"><div class="t"><div class="head"><h1>Notes on owned marketing for coaches</h1><p class="lead">Short, practical pieces on enquiries, follow-up and keeping your marketing yours. Written by Afiq.</p></div>
+<article class="new">${meta(first, 'Newest')}<h2><a href="/blog/${first.slug}">${esc(first.title)}</a></h2><p>${esc(first.description)}</p><a class="btn" href="/blog/${first.slug}">${esc(first.button || 'Read the article')}</a></article></div>${arch(first, true)}</div></section>
+<section class="sec on-paper"><div class="wrap">${list(shown, 'h2')}${older.length ? `
+<details class="older"><summary class="btn g">Show ${older.length} older article${older.length > 1 ? 's' : ''}</summary>${list(older, 'h2')}</details>` : ''}</div></section>
+${signup}
+${demo}`,
   });
 };
 
