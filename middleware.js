@@ -59,6 +59,9 @@ export default async function middleware(request) {
     if (!setCookie) return; // plain static USD page
     const page = await fetch(url, { headers: { [BYPASS]: '1', cookie: request.headers.get('cookie') || '' } });
     const res = new Response(page.body, page);
+    /* fetch() already unpacked the page. Leaving these on makes browsers fail to read it (blank page). */
+    res.headers.delete('content-encoding');
+    res.headers.delete('content-length');
     res.headers.append('set-cookie', setCookie);
     return res;
   }
