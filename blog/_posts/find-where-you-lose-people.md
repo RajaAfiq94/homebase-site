@@ -1,7 +1,7 @@
 ---
 title: Before you look for more leads, find where you're losing people
 description: When the calendar is quiet, "I need more leads" feels like the obvious answer. Write down six numbers first. They'll show you whether that's true.
-date: 2027-01-01
+date: 2027-01-02
 topic: Numbers
 button: Find your six numbers
 photo: 606

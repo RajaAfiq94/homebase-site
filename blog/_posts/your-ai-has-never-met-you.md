@@ -1,7 +1,7 @@
 ---
 title: Your drafts sound generic because your AI has never met you
 description: If AI makes you sound like every other coach, the fix usually isn't a better prompt. Here are five things to write down once, and what I learned building this for my own business.
-date: 2027-01-01
+date: 2027-01-02
 topic: Your voice
 button: Write your five pages
 photo: 1073

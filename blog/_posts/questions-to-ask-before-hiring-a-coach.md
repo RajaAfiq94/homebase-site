@@ -1,7 +1,7 @@
 ---
 title: Six questions people should ask a coach, and rarely do
 description: Most coaches answer the questions people ask. The more useful ones are the questions they don't know to ask. Here are six worth answering in public, and how to do it well.
-date: 2027-01-01
+date: 2027-01-02
 topic: Trust
 button: See the six questions
 photo: 687
